@@ -1,0 +1,33 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.form {
+  width: 100%;
+  margin: auto;
+  margin-top: 50px;
+  border: 1px solid black;
+  background-color: whitesmoke;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+.form img {
+  width: 350px;
+  height: 200px;
+  border-radius: 12px;
+}
+.forms {
+  display: flex;
+  gap: 5px;
+}
+.checkbox-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

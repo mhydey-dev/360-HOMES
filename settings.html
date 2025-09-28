@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="settings.css" class="css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+    <section class="profile">
+      <div class="profile-edit">
+        <img id="userimage" src="human-icon" alt="" />
+        <input id="Profiler" type="file" />
+        <div class="list-property" id="logout">Logout</div>
+        <button
+          class="return-dashboard"
+          id="backTodashboard"
+          onclick="backTodashboard()"
+        >
+          Back to Dashboard
+        </button>
+      </div>
+    </section>
+
+    <script src="firebase.js" type="module"></script>
+    <script src="settings.js" type="module"></script>
+    <script src="only-auth.js" type="module"></script>
+  </body>
+</html>
+<script></script>

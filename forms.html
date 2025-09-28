@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="forms.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+    <main class="form">
+      <img alt="" id="form-image-preview" />
+      <input type="file" name="" id="form-image" />
+      <div class="forms">
+        <p>Estate name :</p>
+        <input type="text" id="form-name" />
+      </div>
+      <div class="price">
+        <div class="forms">
+          <p>₦ per 300SQM</p>
+          <input type="number" name="" id="form-price-per-300" />
+        </div>
+        <div class="forms">
+          <p>₦ per 500SQM</p>
+          <input type="number" name="" id="form-price-per-500" />
+        </div>
+        <div class="forms">
+          <p>₦ per 600SQM</p>
+          <input type="number" name="" id="form-price-per-600" />
+        </div>
+      </div>
+
+      <div class="checkbox-list">
+        <div class="forms">
+          <p>Properties included :</p>
+          <input type="checkbox" name="" id="form-cctv" />
+          <p>CCTV</p>
+        </div>
+        <div class="forms">
+          <input type="checkbox" name="" id="form-fencing" />
+          <p>Perimeter Fencing</p>
+        </div>
+        <div class="forms">
+          <input type="checkbox" name="" id="form-electricity" />
+          <p>Electricity</p>
+        </div>
+        <div class="forms">
+          <input type="checkbox" name="" id="form-drainage" />
+          <p>Drainage</p>
+        </div>
+        <div class="forms">
+          <input type="checkbox" name="" id="form-supermart" />
+          <p>Supermart</p>
+        </div>
+        <div class="forms">
+          <input type="checkbox" name="" id="form-sport" />
+          <p>Arcade & Sport Center</p>
+        </div>
+      </div>
+      <div class="forms">
+        <p>Description</p>
+        <textarea name="" id="form-description" rows="10" cols="40"></textarea>
+      </div>
+
+      <button id="add-property-btn">Add property</button>
+    </main>
+
+    <script src="firebase.js" type="module"></script>
+    <script src="forms.js" type="module"></script>
+    <script src="only-auth.js" type="module"></script>
+  </body>
+</html>

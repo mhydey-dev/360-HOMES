@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="myproperties.css" />
+    <title>Document</title>
+  </head>
+  <script
+    src="https://kit.fontawesome.com/9e2da3867b.js"
+    crossorigin="anonymous"
+  ></script>
+  <body>
+    <section class="nav-bar">
+      <div class="left-nav">
+        <a href="dashboard.html" class="prop-home"><p>360 HOMES</p></a>
+        <p id="welcome"></p>
+      </div>
+      <div class="right-nav">
+        <div class="search">
+          <i class="fa-brands fa-searchengin" style="color: #000000"></i
+          ><input
+            class="search-bar"
+            placeholder="Search"
+            type="text"
+            name=""
+            id="search-bar1"
+          />
+        </div>
+        <a href="forms.html"> <div class="list-property">LIST PROPERTY</div></a>
+
+        <a href="settings.html" class="human"
+          ><img src="human-icon" alt=""
+        /></a>
+        <a href="settings.html" class="prop-home">Settings</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="Properties">
+          <h1>MY PROPERTIES</h1>
+          <div class="Property-list" id="properties-list"></div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <section class="footer">
+        <div class="left-footer">
+          <div class="left1">
+            <h1>UTILITY</h1>
+            <a href="">License</a>
+            <a href="">Privacy Policy</a>
+            <a href="">Terms & condition</a>
+          </div>
+          <div class="left2">
+            <h1>PAGES</h1>
+            <a href="">Menu</a>
+            <a href="">Our Story</a>
+            <a href="">Blogs</a>
+            <a href="">Contact us</a>
+            <a href="">Reviews</a>
+          </div>
+        </div>
+        <div class="middle-footer">
+          <h1>360 HOMES & APARTMENT</h1>
+          <p>
+            360 Homes Head Office, NO 24, Ogunuga Street Ibeju-Lekki Phase 1,
+            Lagos State, Nigeria.
+          </p>
+        </div>
+        <div class="right-footer">
+          <h1>PRODUCTS</h1>
+          <p>Own Landed Properties</p>
+          <p>Lease Landed Properties</p>
+          <p>Build Your Home</p>
+        </div>
+      </section>
+      <section class="social-icons">
+        <i class="fa-brands fa-facebook" style="color: #ffffff"></i>
+        <i class="fa-brands fa-linkedin" style="color: #ffffff"></i>
+        <i class="fa-brands fa-youtube" style="color: #ffffff"></i>
+        <i class="fa-brands fa-instagram" style="color: #ffffff"></i>
+        <i class="fa-brands fa-tiktok" style="color: #ffffff"></i>
+      </section>
+    </section>
+
+    <script src="firebase.js" type="module"></script>
+    <script src="myproperties.js" type="module"></script>
+    <script src="only-auth.js" type="module"></script>
+  </body>
+</html>

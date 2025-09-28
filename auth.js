@@ -1,0 +1,138 @@
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+import {
+  getFirestore,
+  setDoc,
+  doc,
+  getDoc,
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+document.getElementById("sign-up-button")?.addEventListener("click", () => {
+  signUp();
+});
+
+document.getElementById("sign-in-button")?.addEventListener("click", () => {
+  signIn();
+});
+document.getElementById("reset-button")?.addEventListener("click", () => {
+  resetPassword();
+});
+
+const emailRegex = /^[a-zA-Z0-9][-\w.+]+@[a-zA-Z]{1,}(.[a-zA-Z]{2,4}){1,3}$/;
+const strongPasswordRegex = /^[a-zA-Z0-9\D]{8,}$/i;
+
+async function resetPassword() {
+  const auth = getAuth();
+  let email;
+
+  email = document.getElementById("email-input")?.value?.trim();
+
+  if (!email) {
+    alert("kindly input your email");
+  } else {
+    sendPasswordResetEmail(auth, email)
+      .then(() => {
+        alert(
+          "Information to reset your password has been sent to your email... kindly check your INBOX or SPAM"
+        );
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+      });
+  }
+}
+
+async function signUp() {
+  const auth = getAuth();
+  const database = getFirestore();
+
+  let email, password, comfirmPassword, username;
+
+  email = document.getElementById("email-input")?.value?.trim();
+  password = document.getElementById("password-input")?.value?.trim();
+  comfirmPassword = document
+    .getElementById("confirm-password-input")
+    ?.value?.trim();
+  username = document.getElementById("username-input")?.value?.trim();
+
+  if (!username || !password || !comfirmPassword) {
+    return alert("All fields are mandatory");
+  }
+
+  if (password !== comfirmPassword) {
+    return alert("Password and confirm password does not match");
+  }
+
+  if (!emailRegex.test(email)) {
+    return alert("Enter a valid email address.");
+  }
+
+  if (!strongPasswordRegex.test(password)) {
+    return alert("password not strong enough");
+  }
+
+  try {
+    const firebaseUser = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await setDoc(doc(database, "users", firebaseUser.user.uid), {
+      username,
+      email,
+    });
+
+    location.href = "Signin.html";
+  } catch (error) {
+    alert(error?.message || "Unkwown error");
+  }
+}
+
+async function signIn() {
+  const auth = getAuth();
+  const database = getFirestore();
+
+  let email, password;
+
+  email = document.getElementById("email-input")?.value?.trim();
+  password = document.getElementById("password-input")?.value?.trim();
+
+  if (!emailRegex.test(email)) {
+    return alert("Enter a valid email address.");
+  }
+
+  if (!strongPasswordRegex.test(password)) {
+    return alert("password not strong enough");
+  }
+
+  try {
+    const firebaseUser = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const docSnapshot = await getDoc(
+      doc(database, "users", firebaseUser.user.uid)
+    );
+
+    if (docSnapshot.exists()) {
+      const user = docSnapshot.data();
+      localStorage.setItem(
+        "user",
+        JSON.stringify({ uid: firebaseUser.user.uid, ...user })
+      );
+      location.href = "dashboard.html";
+    } else {
+      alert("No such user!");
+    }
+  } catch (error) {
+    alert(error?.message || "Unkwown error");
+  }
+}

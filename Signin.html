@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="signin.css" />
+    <script
+      src="https://kit.fontawesome.com/9e2da3867b.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <main>
+      <div class="top-img">
+        <img src="human-icon" alt="" />
+      </div>
+      <div class="inputs">
+        <div class="first">
+          <i class="fa-solid fa-user" style="color: #ffffff"></i>
+          <input
+            type="text"
+            class="first-input"
+            placeholder="Email Address"
+            id="email-input"
+          />
+        </div>
+        <div class="second">
+          <i class="fa-solid fa-lock" style="color: #ffffff"></i>
+          <input
+            type="Password"
+            class="second-input"
+            placeholder="Password"
+            id="password-input"
+          />
+        </div>
+
+        <button class="btn" id="sign-in-button">SIGN IN</button>
+        <button class="btn" id="reset-button">RESET PASSWORD</button>
+
+        <a href="Signup.html">
+          <button class="btn">SIGN UP</button>
+        </a>
+      </div>
+    </main>
+
+    <script src="firebase.js" type="module"></script>
+    <script src="auth.js" type="module"></script>
+  </body>
+</html>
