@@ -4,15 +4,16 @@
   box-sizing: border-box;
 }
 .profile {
-  width: 800px;
-  height: 500px;
+  width: 100%;
+  height: 100vh;
   margin: auto;
-  margin-top: 50px;
+  /* margin-top: 80px; */
   background-color: whitesmoke;
   border: 1px dotted black;
   border-radius: 12px;
   display: flex;
   justify-content: center;
+  padding-top: 30px;
 }
 .profile img {
   width: 300px;
@@ -22,7 +23,10 @@
   object-fit: cover;
 }
 .profile-edit {
+  margin-top: 40px;
+  margin-bottom: 40px;
   display: flex;
+  flex-wrap: wrap;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -48,4 +52,10 @@
   padding: 10px;
   border-radius: 10px;
   background-color: #fafafa;
+}
+
+@media screen and (max-width: 376px) {
+  .profile {
+    padding: 0px 40px;
+  }
 }

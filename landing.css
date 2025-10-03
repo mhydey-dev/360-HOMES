@@ -104,7 +104,7 @@ body {
   gap: 40px;
 }
 .tagline h1 {
-  font-size: 40px;
+  font-size: 35px;
   font-weight: 800;
   line-height: 60px;
   font-family: sans-serif;
@@ -141,8 +141,10 @@ body {
   align-items: center;
   color: white;
   padding-bottom: 20px;
+  margin-bottom: 20px;
 }
 .explore h1 {
+  text-align: center;
   font-size: 40px;
   font-weight: 800;
   line-height: 60px;
@@ -182,7 +184,9 @@ body {
 .testimonials-category {
   width: 100%;
   background-color: chocolate;
-  padding: 20px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
   color: white;
   display: flex;
   flex-wrap: wrap;
@@ -307,6 +311,20 @@ body {
     width: 100%;
   }
 }
+@media screen and (max-width: 479px) {
+  .left-footer {
+    font-size: 10px;
+  }
+  .explore {
+    padding: 0px 10px;
+  }
+  .explore h1 {
+    text-align: center;
+  }
+  .testimonials-category {
+    padding: 0px 10px;
+  }
+}
 @media screen and (max-width: 1095px) {
   .explore-property {
     width: 100%;
@@ -358,6 +376,21 @@ body {
   }
   .search {
     width: 100%;
+  }
+}
+@media screen and (max-width: 760px) {
+  .search {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 376px) {
+  .explore-properties {
+    gap: 10px;
+  }
+}
+@media screen and (max-width: 896px) {
+  .explore-properties {
+    gap: 10px;
   }
 }
 

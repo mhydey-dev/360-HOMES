@@ -5,8 +5,8 @@
 }
 .form {
   width: 100%;
+  height: 100vh;
   margin: auto;
-  margin-top: 50px;
   border: 1px solid black;
   background-color: whitesmoke;
   border-radius: 12px;
@@ -21,6 +21,8 @@
   width: 350px;
   height: 200px;
   border-radius: 12px;
+  border: 2px solid dotted;
+  padding: 10px;
 }
 .forms {
   display: flex;

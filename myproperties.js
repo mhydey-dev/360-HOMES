@@ -14,6 +14,20 @@ document.getElementById("logout")?.addEventListener("click", () => {
 const properties = [];
 const propertiesList = document.getElementById("properties-list");
 
+let currentUser = localStorage.getItem("user");
+const user = JSON.parse(currentUser);
+const profileImage = document.getElementById("userimage");
+
+function displayUser() {
+  if (!currentUser) {
+    alert("You have to login");
+    location.href = "signin.html";
+    return;
+  }
+  profileImage.src = user.profilePic || "human-icon";
+}
+displayUser();
+
 document.getElementById("search-bar1").addEventListener("input", (e) => {
   displayProperties(e.target.value.trim());
 });

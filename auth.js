@@ -11,6 +11,10 @@ import {
   getDoc,
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
+document.getElementById("view-city")?.addEventListener("click", () => {
+  signUp();
+});
+
 document.getElementById("sign-up-button")?.addEventListener("click", () => {
   signUp();
 });

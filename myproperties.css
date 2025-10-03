@@ -23,6 +23,9 @@
   gap: 40px;
   align-items: center;
 }
+.right-nav > a {
+  text-decoration: none;
+}
 .right-nav img {
   height: 40px;
   width: 40px;
@@ -31,6 +34,11 @@
 .prop-home {
   color: brown;
   font-weight: 700;
+}
+.settings {
+  color: brown;
+  font-weight: 700;
+  text-decoration: none;
 }
 .list-property {
   height: 40px;
@@ -227,6 +235,7 @@
     border-left: 1px dotted white;
   }
 }
+
 @media screen and (max-width: 670px) {
   .middle-footer {
     display: none;
@@ -240,18 +249,44 @@
     display: none;
   }
 }
-@media screen and (max-width: 635px) {
-  .prop-home {
-    display: none;
-  }
-}
 
 @media screen and (max-width: 530px) {
   .human {
     display: none;
   }
+  .prop-home {
+    font-size: 10px;
+  }
 }
+@media screen and (max-width: 896px) {
+  .left-nav {
+    display: none;
+  }
+  .human {
+    display: flex;
+  }
+  .left-nav {
+    display: flex;
+  }
+  .prop-home {
+    display: none;
+  }
+}
+@media screen and (max-width: 932px) {
+  .list-property {
+    font-size: 13px;
+  }
+  #welcome {
+    font-size: 13px;
+  }
+}
+
 @media screen and (max-width: 447px) {
+  .list-property {
+    font-size: 10px;
+  }
+}
+@media screen and (max-width: 390px) {
   .list-property {
     font-size: 10px;
   }

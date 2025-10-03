@@ -35,7 +35,7 @@ Profiler.addEventListener("change", async (e) => {
       profileImage.src = e.target.result;
     });
     const profilePictureUrl = await uploadProfilePicture(
-      user.username,
+      user.username + Date.now().toString(),
       files[0]
     );
 
@@ -66,6 +66,7 @@ async function updateUserPicture(profilePictureUrl) {
   user.profilePic = profilePictureUrl;
   localStorage.setItem("user", JSON.stringify(user));
   profileImage.src = profilePictureUrl;
+  console.log(profilePictureUrl);
 
   alert("Your profile has been updated");
 }
