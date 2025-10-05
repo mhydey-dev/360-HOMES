@@ -32,10 +32,12 @@
 }
 .Square-footage {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .features {
   display: flex;
+  flex-wrap: wrap;
   flex-direction: column;
   gap: 20px;
   border-bottom: 1px solid black;
@@ -47,6 +49,7 @@
 }
 .feature1 {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
 }
 .checkout-btn {
@@ -137,4 +140,36 @@
   justify-content: center;
   gap: 20px;
   padding: 10px 0;
+}
+body {
+  width: 100%;
+}
+
+@media screen and (max-width: 900px) {
+  .right-footer {
+    display: none;
+  }
+  .left-footer {
+    border-left: 1px dotted white;
+  }
+}
+
+@media screen and (max-width: 670px) {
+  .middle-footer {
+    display: none;
+  }
+  .left-footer {
+    border-left: 1px dotted white;
+  }
+}
+@media screen and (max-width: 895px) {
+  .checkout-btn button {
+    width: 150px;
+  }
+}
+
+@media screen and (max-width: 739px) {
+  .checkout-btn button {
+    width: 130px;
+  }
 }

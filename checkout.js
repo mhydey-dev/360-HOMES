@@ -189,14 +189,7 @@ function displayProperty() {
                   }"></i>
                   <p>Arcade & Sport Centre</p>
                 </div>
-                <div class="feature">
-                  <i class="${
-                    property.hasCCTV
-                      ? "fa-solid fa-square-check"
-                      : "fa-solid fa-xmark"
-                  }"></i>
-                  <p>CCTV</p>
-                </div>
+                
                 <div class="feature">
                   <i class="${
                     property.hasFencing
@@ -204,6 +197,14 @@ function displayProperty() {
                       : "fa-solid fa-xmark"
                   }"></i>
                   <p>Perimeter Fencing</p>
+                </div>
+                <div class="feature">
+                  <i class="${
+                    property.hasCCTV
+                      ? "fa-solid fa-square-check"
+                      : "fa-solid fa-xmark"
+                  }"></i>
+                  <p>CCTV</p>
                 </div>
                 <div class="feature">
                   <i class="${
