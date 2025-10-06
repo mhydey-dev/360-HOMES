@@ -27,7 +27,23 @@ document.getElementById("reset-button")?.addEventListener("click", () => {
 });
 
 const emailRegex = /^[a-zA-Z0-9][-\w.+]+@[a-zA-Z]{1,}(.[a-zA-Z]{2,4}){1,3}$/;
-const strongPasswordRegex = /^[a-zA-Z0-9\D]{8,}$/i;
+const strongPasswordRegex =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&._-])[A-Za-z\d@$!%*?&._-]{8,}$/;
+
+const eyeicon = document.getElementById("eye-icon");
+const password = document.getElementById("password-input");
+const eyeiconConfirm = document.getElementById("eye-icon-confirm");
+const confirmpassword = document.getElementById("confirm-password-input");
+eyeicon?.addEventListener("click", () => {
+  const isHidden = password.type === "password";
+  password.type = isHidden ? "text" : "password";
+  eyeicon.src = isHidden ? "eye-open.png" : "eye-close.png";
+});
+eyeiconConfirm?.addEventListener("click", () => {
+  const isHidden = confirmpassword.type === "password";
+  confirmpassword.type = isHidden ? "text" : "password";
+  eyeiconConfirm.src = isHidden ? "eye-open.png" : "eye-close.png";
+});
 
 async function resetPassword() {
   const auth = getAuth();
@@ -77,7 +93,9 @@ async function signUp() {
   }
 
   if (!strongPasswordRegex.test(password)) {
-    return alert("password not strong enough");
+    return alert(
+      "Use at least One Uppercase, One Lowercase, a digit, a special character & must be greater than 8 Characters"
+    );
   }
 
   try {
