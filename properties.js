@@ -28,7 +28,7 @@ function displayUser() {
   const user = JSON.parse(currentUser);
   const profileImage = document.getElementById("userimage");
 
-  profileImage.src = user.profilepic || "human-icon";
+  profileImage.src = user.profilePic || "human-icon";
 }
 displayUser();
 

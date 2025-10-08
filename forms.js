@@ -94,7 +94,7 @@ async function addProperty() {
       hasSport,
     });
 
-    location.href = "Dashboard.html";
+    location.href = "myproperties.html";
   } catch (error) {
     console.log(error);
   }
