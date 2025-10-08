@@ -13,9 +13,9 @@ main {
   background-repeat: no-repeat;
   background-size: cover;
   margin: auto;
-  width: 700px;
+  width: 800px;
   height: 100vh;
-  padding-right: 50px;
+  margin-top: 40px;
 }
 .top-img {
   display: flex;
@@ -80,7 +80,7 @@ main {
   cursor: pointer;
 }
 .btn {
-  width: 80px;
+  width: 150px;
   height: 30px;
   background-color: #183153;
   color: white;

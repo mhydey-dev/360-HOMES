@@ -130,7 +130,7 @@ async function signIn() {
   }
 
   if (!strongPasswordRegex.test(password)) {
-    return alert("password not strong enough");
+    return alert("Wrong Password");
   }
 
   try {
