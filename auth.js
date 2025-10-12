@@ -71,6 +71,9 @@ async function signUp() {
   const auth = getAuth();
   const database = getFirestore();
 
+  const signUpBtn = document.getElementById("sign-up-button");
+  const originalText = signUpBtn.innerText;
+
   let email, password, comfirmPassword, username;
 
   email = document.getElementById("email-input")?.value?.trim();
@@ -97,6 +100,8 @@ async function signUp() {
       "Use at least One Uppercase, One Lowercase, a digit, a special character & must be greater than 8 Characters"
     );
   }
+  signUpBtn.disabled = true;
+  signUpBtn.innerText = "Signing up...";
 
   try {
     const firebaseUser = await createUserWithEmailAndPassword(
@@ -113,12 +118,18 @@ async function signUp() {
     location.href = "Signin.html";
   } catch (error) {
     alert(error?.message || "Unkwown error");
+  } finally {
+    signUpBtn.disabled = false;
+    signUpBtn.innerText = originalText;
   }
 }
 
 async function signIn() {
   const auth = getAuth();
   const database = getFirestore();
+
+  const signInBtn = document.getElementById("sign-in-button");
+  const originalText = signInBtn.innerText;
 
   let email, password;
 
@@ -132,6 +143,8 @@ async function signIn() {
   if (!strongPasswordRegex.test(password)) {
     return alert("Wrong Password");
   }
+  signInBtn.disabled = true;
+  signInBtn.innerText = "Loading...";
 
   try {
     const firebaseUser = await signInWithEmailAndPassword(
@@ -156,5 +169,8 @@ async function signIn() {
     }
   } catch (error) {
     alert(error?.message || "Unkwown error");
+  } finally {
+    signInBtn.disabled = false;
+    signInBtn.innerText = originalText;
   }
 }
